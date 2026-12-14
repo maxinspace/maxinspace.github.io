@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maxim Larionov — Ruby developer</title>
+<meta name="description" content="Maxim Larionov, Ruby developer based in Tbilisi.">
+<meta name="claude:search" content="A minimal one-screen personal business-card website for a Ruby developer: name, role, a short bio and links to GitHub and LinkedIn. Clean sans-serif type on an off-white or dark ground with a ruby-red accent. Also called a vcard, personal homepage or landing page.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M8 4h16l6 8-14 16L2 12z' fill='%23CC342D'/></svg>">
+<style>
+  /* Tokens — spacing: 8px base; type: 1.25 major-third scale */
+  :root {
+    --space-xs: 4px; --space-sm: 8px; --space-md: 16px;
+    --space-lg: 24px; --space-xl: 32px; --space-2xl: 48px; --space-3xl: 64px;
+
+    --text-caption: 0.8rem;   /* 12.8 */
+    --text-body: 1rem;        /* 16 */
+    --text-lead: 1.25rem;     /* 20 */
+    --text-display: clamp(2.5rem, 7vw, 3.9rem); /* 40–62 */
+
+    --font-sans: ui-sans-serif, -apple-system, "Segoe UI", Inter, Roboto, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+
+    /* light / dark — every text pair >= 4.5:1 (AA) */
+    color-scheme: light dark;
+    --bg: light-dark(#FAF9F7, #121212);
+    --text: light-dark(#1C1B1A, #E6E3DF);
+    --text-muted: light-dark(#5E5A55, #9C9792);
+    --line: light-dark(#E4E0DA, rgba(255,255,255,0.10));
+    --accent: light-dark(#B82E28, #EE7A72);   /* Ruby red; lifted & desaturated at night */
+
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  :root[data-theme=light] { color-scheme: light; }
+  :root[data-theme=dark]  { color-scheme: dark; }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: var(--space-xl) var(--space-lg);
+    background: var(--bg);
+    color: var(--text);
+    font: 400 var(--text-body)/1.5 var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  main { width: 100%; max-width: 34rem; }
+
+  h1 {
+    margin: 0;
+    font-size: var(--text-display);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+  .role {
+    margin: var(--space-sm) 0 0;
+    font-size: var(--text-lead);
+    font-weight: 500;
+    color: var(--accent);
+    letter-spacing: -0.01em;
+  }
+  .bio {
+    margin: var(--space-xl) 0 0;
+    max-width: 52ch;           /* readable measure for UI copy */
+    color: var(--text-muted);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  .bio strong { color: var(--text); font-weight: 500; }
+
+  nav { margin-top: var(--space-2xl); border-top: 1px solid var(--line); }
+  nav a {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-md);
+    padding: var(--space-md) 0;   /* tall, full-width targets */
+    border-bottom: 1px solid var(--line);
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  nav a span {
+    font: 400 var(--text-caption)/1.5 var(--font-mono);
+    color: var(--text-muted);
+    transition: color 150ms var(--ease-out), transform 200ms var(--ease-out);
+  }
+  nav a:hover span, nav a:focus-visible span { color: var(--accent); transform: translateX(4px); }
+  nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+
+  footer {
+    margin-top: var(--space-xl);
+    font: 400 var(--text-caption)/1.5 var(--font-mono);
+    color: var(--text-muted);
+  }
+
+  /* One entrance, soft landing; skipped for reduced motion */
+  @media (prefers-reduced-motion: no-preference) {
+    main > * { animation: rise 600ms var(--ease-out) both; }
+    main > :nth-child(2) { animation-delay: 60ms; }
+    main > :nth-child(3) { animation-delay: 120ms; }
+    main > :nth-child(4) { animation-delay: 180ms; }
+    main > :nth-child(5) { animation-delay: 240ms; }
+    main > :    @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Maxim Larionov</h1>
+  <p class="role">Ruby developer</p>
+  <p class="bio">
+    I build backend systems with <strong>Ruby&nbsp;&amp;&nbsp;Rails</strong>,
+    and reach for <strong>Elixir</strong> when the problem calls for it.
+    Currently at Workato. Based in Tbilisi.
+  </p>
+  <nav aria-label="Profiles">
+    <a href="https://github.com/maxinspace" rel="me noopener">GitHub <span>github.com/maxinspace →</span></a>
+    <a href="https://www.linkedin.com/in/maxim-larionov" rel="me noopener">LinkedIn <span>in/maxim-larionov →</span></a>
+  </nav>
+  <footer>Tbilisi, Georgia · UTC+4</footer>
+</main>
+</body>
+</html>
